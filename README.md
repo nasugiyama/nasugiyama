@@ -49,6 +49,7 @@
 
 | Projeto | Descrição | Tecnologias |
 |--------|-----------|-------------|
+| [**Copa 2026 Predict**](https://copa2026-predict.streamlit.app) | Modelo preditivo da Copa do Mundo: Rating ELO + Regressão de Poisson + Monte Carlo com atualização em tempo real | Python · Streamlit · PostgreSQL |
 | [**Dashboard B2B Global**](https://nasugiyama.github.io/#projects) | KPIs de Vendas Brutas, Devoluções, Margem e performance por região | Power BI · DAX · SQL |
 | [**Income Statement (DRE)**](https://nasugiyama.github.io/#projects) | Automação da DRE com análises verticais e horizontais | Power BI · DAX · Figma |
 | [**Vendas B2B por Supervisor**](https://nasugiyama.github.io/#projects) | Análise de performance de equipe comercial | Power BI · Star Schema |
