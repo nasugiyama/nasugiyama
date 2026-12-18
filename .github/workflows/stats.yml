@@ -1,0 +1,37 @@
+name: Atualizar estatísticas do perfil
+
+on:
+  schedule:
+    - cron: "17 6 * * *"   # todo dia, 06:17 UTC
+  workflow_dispatch:        # botão "Run workflow" na aba Actions
+  push:
+    branches: [main]
+    paths: ["scripts/**", "fonts/**"]
+
+permissions:
+  contents: write
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install fonttools==4.*
+      - name: Gerar SVGs
+        working-directory: scripts
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PERFIL_USUARIO: ${{ github.repository_owner }}
+        run: |
+          python gerar.py
+          python stats.py
+      - name: Salvar se mudou
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add profile README.md
+          git diff --cached --quiet || git commit -m "Atualiza estatísticas do perfil"
+          git push
